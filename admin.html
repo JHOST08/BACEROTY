@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>BACEROTY · Gestor de Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/core.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<div id="login-view" class="login-box">
+  <h1>Gestor BACEROTY</h1>
+  <p>Ingresa la clave administrativa para actualizar el catálogo en vivo.</p>
+  <form id="login-form">
+    <div class="f-grp">
+      <label for="adm-pass">Contraseña</label>
+      <input id="adm-pass" type="password" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn-adm btn-adm--primary" style="width:100%;justify-content:center">Ingresar</button>
+    <p id="login-err" style="color:var(--danger);font-size:.85rem;margin-top:10px" hidden>Contraseña incorrecta.</p>
+  </form>
+</div>
+
+<div id="app-view" hidden>
+  <!-- HEADER DEL PANEL (PROTEGIDO - INTACTO) -->
+  <header class="adm-bar">
+    <div><strong>BACEROTY</strong> <small>Gestor de Catálogo</small></div>
+    <div class="adm-actions">
+      <a class="btn-adm" href="index.html" target="_blank">Ver web pública ↗</a>
+      <button type="button" id="btn-publish" class="btn-adm btn-adm--wa">☁ Publicar cambios en vivo</button>
+      <button type="button" id="btn-logout" class="btn-adm">Salir</button>
+    </div>
+  </header>
+
+  <main class="adm-wrap">
+    <!-- Datos generales -->
+    <section class="adm-card">
+      <h2 style="font-size:1.15rem;margin-bottom:14px">Datos de Contacto y Empresa</h2>
+      <div class="adm-grid">
+        <div class="f-grp"><label for="emp-wa">WhatsApp (51 + número)</label><input id="emp-wa" type="text"></div>
+        <div class="f-grp"><label for="emp-horario">Horario de atención</label><input id="emp-horario" type="text"></div>
+        <div class="f-grp"><label for="emp-dir">Dirección</label><input id="emp-dir" type="text"></div>
+        <div class="f-grp"><label for="emp-mail">Correo electrónico</label><input id="emp-mail" type="email"></div>
+      </div>
+      <button type="button" id="btn-save-emp" class="btn-adm btn-adm--primary">Guardar datos de empresa</button>
+    </section>
+
+    <!-- Catálogo de telas -->
+    <section class="adm-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h2 style="font-size:1.15rem">Catálogo de Telas (<span id="telas-count">0</span>)</h2>
+        <button type="button" id="btn-new-tela" class="btn-adm btn-adm--primary">+ Agregar nueva tela</button>
+      </div>
+      <div id="telas-list"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal Editar / Crear Tela -->
+<dialog id="tela-modal" class="adm-modal">
+  <form id="tela-form">
+    <h3 id="modal-title" style="margin-bottom:16px">Editar tela</h3>
+    <input type="hidden" id="t-id">
+    <div class="adm-grid">
+      <div class="f-grp"><label for="t-nombre">Nombre de tela *</label><input id="t-nombre" required></div>
+      <div class="f-grp">
+        <label for="t-familia">Categoría *</label>
+        <select id="t-familia">
+          <option value="algodon">Algodón</option>
+          <option value="poliester">Poliéster / Mezcla</option>
+          <option value="licrado">Licrado / Deportivo</option>
+        </select>
+      </div>
+      <div class="f-grp"><label for="t-titulo">Título / Hilado</label><input id="t-titulo" placeholder="Ej. 20/1, 30/1"></div>
+      <div class="f-grp"><label for="t-composicion">Composición</label><input id="t-composicion" placeholder="Ej. Algodón peinado"></div>
+      <div class="f-grp"><label for="t-acabado">Acabado</label><input id="t-acabado" placeholder="Ej. Teñido reactivo"></div>
+      <div class="f-grp"><label for="t-gramaje">Gramaje</label><input id="t-gramaje" placeholder="Ej. 180 g/m²"></div>
+      <div class="f-grp">
+        <label for="t-stock">Disponibilidad General</label>
+        <select id="t-stock">
+          <option value="disponible">En stock</option>
+          <option value="bajo_pedido">Bajo pedido</option>
+          <option value="agotado">Agotado</option>
+        </select>
+      </div>
+      <div class="f-grp">
+        <label for="t-rib">Complemento Rib</label>
+        <select id="t-rib">
+          <option value="">No incluye Rib</option>
+          <option value="1x1">Rib 1x1 (Solo Jersey)</option>
+          <option value="2x2">Rib 2x2 (Solo Franela)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Portada Híbrida: Subida desde PC o Ruta Local -->
+    <div class="f-grp" style="background:var(--bg);padding:14px;border-radius:var(--r-md);border:1px solid var(--border)">
+      <label for="t-foto">Foto de portada (Subir desde PC o ruta en GitHub)</label>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px">
+        <img id="t-foto-prev" src="" alt="Vista previa portada" hidden style="width:68px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--border-strong);background:#fff;flex-shrink:0">
+        <div style="flex:1;min-width:210px;display:flex;flex-direction:column;gap:8px">
+          <input id="t-foto" placeholder="Ruta local (ej. img/jersey20.png) o sube una imagen abajo">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label class="btn-adm" style="cursor:pointer;margin:0">
+              📁 Subir foto desde PC
+              <input id="t-foto-file" type="file" accept="image/*" hidden>
+            </label>
+            <button type="button" id="t-foto-clear" class="btn-adm btn-adm--danger" hidden style="padding:6px 10px;font-size:.78rem">Quitar foto</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-grp"><label for="t-desc">Descripción comercial</label><textarea id="t-desc" rows="2"></textarea></div>
+
+    <!-- Tonos disponibles con Foto Real de Muestra -->
+    <div class="f-grp">
+      <label>Tonos disponibles (Muestra fotográfica real + Estado)</label>
+      <div id="t-tonos-wrap" style="margin-bottom:10px;min-height:42px;padding:8px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg)"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:10px;border-radius:var(--r-sm);border:1px solid var(--border)">
+        <input id="new-tono-name" placeholder="Nombre tono (ej. Rojo Vino)" style="flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--border-strong);border-radius:6px">
+        <label class="btn-adm" style="cursor:pointer;margin:0;padding:7px 12px" title="Subir foto de muestra en este tono">
+          📷 <span id="new-tono-file-label">Foto de muestra</span>
+          <input id="new-tono-file" type="file" accept="image/*" hidden>
+        </label>
+        <img id="new-tono-prev" src="" alt="Muestra" hidden style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--primary)">
+        <select id="new-tono-estado" style="padding:7px 10px;border:1px solid var(--border-strong);border-radius:6px">
+          <option value="disponible">En stock</option>
+          <option value="bajo_pedido">Bajo pedido</option>
+        </select>
+        <button type="button" id="btn-add-tono" class="btn-adm btn-adm--primary">+ Agregar tono</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+      <button type="button" id="btn-cancel-modal" class="btn-adm">Cancelar</button>
+      <button type="submit" class="btn-adm btn-adm--primary">Guardar tela</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

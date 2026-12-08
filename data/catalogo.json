@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "actualizado": "2026-11-18",
+  "empresa": {
+    "nombre": "BACEROTY",
+    "whatsapp": "51922647799",
+    "saludoGeneral": "Hola Baceroty, quisiera consultar por sus telas.",
+    "saludoCotizacion": "Hola Baceroty, quisiera cotizar los siguientes rollos de tela:",
+    "ciudad": "Lima, Perú",
+    "direccion": "Av. Isabel La Católica 1579, Tienda 105, Galería Pasco Center, La Victoria, Lima",
+    "email": "textiljhatexaperu@gmail.com",
+    "horario": "Lunes a Sábado: 8:00 AM - 6:30 PM",
+    "facebook": "https://www.facebook.com/profile.php?id=100089480413856",
+    "heroTitulo": "Abastecimiento textil confiable por rollo para talleres, marcas y confeccionistas",
+    "heroBajada": "Telas tubulares en algodón y poliéster. Explora especificaciones, elige tono y cotiza directo por WhatsApp.",
+    "mostrarEtiquetaReferencial": true
+  },
+  "rib": {
+    "variantes": ["1x1", "2x2"],
+    "nota": "El Rib no se vende por separado. Solo se ofrece como complemento y en el mismo tono de la tela: Rib 1x1 con Jersey 20/1 y Jersey 30/1; Rib 2x2 con Franela 20/1."
+  },
+  "telas": [
+    {
+      "id": "jersey-20-1",
+      "nombre": "Jersey 20/1",
+      "familia": "algodon",
+      "textura": "jersey",
+      "titulo": "20/1",
+      "composicion": "Algodón peinado",
+      "acabado": "Teñido reactivo",
+      "gramaje": "Por confirmar (g/m²)",
+      "descripcion": "Tejido tubular grueso, ideal para prendas estilo oversize y streetwear con excelente caída.",
+      "foto": "",
+      "stock": "disponible",
+      "ribOpciones": ["1x1"],
+      "activo": true,
+      "variantes": [],
+      "tonos": [
+        { "id": "blanco-optico", "nombre": "Blanco Óptico", "hex": "#FFFFFF", "disponible": true, "provisional": true },
+        { "id": "negro-reactivo", "nombre": "Negro Reactivo", "hex": "#111827", "disponible": true, "provisional": true },
+        { "id": "azul-marino", "nombre": "Azul Marino", "hex": "#1E3A8A", "disponible": true, "provisional": true },
+        { "id": "rojo", "nombre": "Rojo", "hex": "#DC2626", "disponible": true, "provisional": true },
+        { "id": "melange", "nombre": "Melange", "hex": "#9CA3AF", "disponible": true, "provisional": true },
+        { "id": "verde-botella", "nombre": "Verde Botella", "hex": "#14532D", "disponible": true, "provisional": true }
+      ]
+    },
+    {
+      "id": "jersey-30-1",
+      "nombre": "Jersey 30/1",
+      "familia": "algodon",
+      "textura": "jersey",
+      "titulo": "30/1",
+      "composicion": "Algodón peinado",
+      "acabado": "Teñido reactivo",
+      "gramaje": "Por confirmar (g/m²)",
+      "descripcion": "Tela tubular ligera, fresca y de tacto ultrasuave. La preferida para polos casuales y publicitarios.",
+      "foto": "",
+      "stock": "disponible",
+      "ribOpciones": ["1x1"],
+      "activo": true,
+      "variantes": [],
+      "tonos": [
+        { "id": "blanco-optico", "nombre": "Blanco Óptico", "hex": "#FFFFFF", "disponible": true, "provisional": true },
+        { "id": "negro-reactivo", "nombre": "Negro Reactivo", "hex": "#111827", "disponible": true, "provisional": true },
+        { "id": "azul-marino", "nombre": "Azul Marino", "hex": "#1E3A8A", "disponible": true, "provisional": true },
+        { "id": "rojo", "nombre": "Rojo", "hex": "#DC2626", "disponible": true, "provisional": true },
+        { "id": "melange", "nombre": "Melange", "hex": "#9CA3AF", "disponible": true, "provisional": true },
+        { "id": "verde-botella", "nombre": "Verde Botella", "hex": "#14532D", "disponible": true, "provisional": true }
+      ]
+    },
+    {
+      "id": "jersey-spun-20-1",
+      "nombre": "Jersey Spun 20/1",
+      "familia": "poliester",
+      "textura": "jerseySpun",
+      "titulo": "20/1",
+      "composicion": "Hilado spun (poliéster / mezcla)",
+      "acabado": "Por confirmar",
+      "gramaje": "Por confirmar (g/m²)",
+      "descripcion": "Hilado spun de grosor 20/1 para básicos y prendas de uso diario con buena relación calidad-precio.",
+      "foto": "",
+      "stock": "disponible",
+      "ribOpciones": [],
+      "activo": true,
+      "variantes": [],
+      "tonos": [
+        { "id": "blanco-optico", "nombre": "Blanco Óptico", "hex": "#FFFFFF", "disponible": true, "provisional": true },
+        { "id": "negro-reactivo", "nombre": "Negro Reactivo", "hex": "#111827", "disponible": true, "provisional": true },
+        { "id": "azul-marino", "nombre": "Azul Marino", "hex": "#1E3A8A", "disponible": true, "provisional": true },
+        { "id": "rojo", "nombre": "Rojo", "hex": "#DC2626", "disponible": true, "provisional": true },
+        { "id": "melange", "nombre": "Melange", "hex": "#9CA3AF", "disponible": true, "provisional": true },
+        { "id": "verde-botella", "nombre": "Verde Botella", "hex": "#14532D", "disponible": true, "provisional": true }
+      ]
+    },
+    {
+      "id": "franela-20-1",
+      "nombre": "Franela 20/1",
+      "familia": "algodon",
+      "textura": "franela",
+      "titulo": "20/1",
+      "composicion": "Algodón peinado",
+      "acabado": "Teñido reactivo",
+      "gramaje": "Por confirmar (g/m²)",
+      "descripcion": "Interior perchado muy abrigador. Perfecta para polerones hoodie y joggers.",
+      "foto": "",
+      "stock": "disponible",
+      "ribOpciones": ["2x2"],
+      "activo": true,
+      "variantes": [],
+      "tonos": [
+        { "id": "blanco-optico", "nombre": "Blanco Óptico", "hex": "#FFFFFF", "disponible": true, "provisional": true },
+        { "id": "negro-reactivo", "nombre": "Negro Reactivo", "hex": "#111827", "disponible": true, "provisional": true },
+        { "id": "azul-marino", "nombre": "Azul Marino", "hex": "#1E3A8A", "disponible": true, "provisional": true },
+        { "id": "rojo", "nombre": "Rojo", "hex": "#DC2626", "disponible": true, "provisional": true },
+        { "id": "melange", "nombre": "Melange", "hex": "#9CA3AF", "disponible": true, "provisional": true },
+        { "id": "verde-botella", "nombre": "Verde Botella", "hex": "#14532D", "disponible": true, "provisional": true }
+      ]
+    },
+    {
+      "id": "french-terry-rigido",
+      "nombre": "French Terry rígido",
+      "familia": "algodon",
+      "textura": "frenchTerry",
+      "titulo": "Por confirmar",
+      "composicion": "Algodón",
+      "acabado": "Por confirmar",
+      "gramaje": "Por confirmar (g/m²)",
+      "descripcion": "Estructura firme sin elastano y con gran estabilidad dimensional. Para poleras y casacas de media estación.",
+      "foto": "",
+      "stock": "disponible",
+      "ribOpciones": [],
+      "activo": true,
+      "variantes": [],
+      "tonos": [
+        { "id": "blanco-optico", "nombre": "Blanco Óptico", "hex": "#FFFFFF", "disponible": true, "provisional": true },
+        { "id": "negro-reactivo", "nombre": "Negro Reactivo", "hex": "#111827", "disponible": true, "provisional": true },
+        { "id": "azul-marino", "nombre": "Azul Marino", "hex": "#1E3A8A", "disponible": true, "provisional": true },
+        { "id": "rojo", "nombre": "Rojo", "hex": "#DC2626", "disponible": true, "provisional": true },
+        { "id": "melange", "nombre": "Melange", "hex": "#9CA3AF", "disponible": true, "provisional": true },
+        { "id": "verde-botella", "nombre": "Verde Botella", "hex": "#14532D", "disponible": true, "provisional": true }
+      ]
+    },
+    {
+      "id": "full-licra",
+      "nombre": "Full Licra",
+      "familia": "licrado",
+      "textura": "licra",
+      "titulo": "Por confirmar",
+      "composicion": "Algodón peinado con licra",
+      "acabado": "Teñido reactivo",
+      "gramaje": "Por confirmar (g/m²)",
+      "descripcion": "Algodón peinado con licra para prendas ajustadas y de gran elasticidad, con buena recuperación.",
+      "foto": "",
+      "stock": "disponible",
+      "ribOpciones": [],
+      "activo": true,
+      "variantes": [],
+      "tonos": [
+        { "id": "blanco-optico", "nombre": "Blanco Óptico", "hex": "#FFFFFF", "disponible": true, "provisional": true },
+        { "id": "negro-reactivo", "nombre": "Negro Reactivo", "hex": "#111827", "disponible": true, "provisional": true },
+        { "id": "azul-marino", "nombre": "Azul Marino", "hex": "#1E3A8A", "disponible": true, "provisional": true },
+        { "id": "rojo", "nombre": "Rojo", "hex": "#DC2626", "disponible": true, "provisional": true },
+        { "id": "melange", "nombre": "Melange", "hex": "#9CA3AF", "disponible": true, "provisional": true },
+        { "id": "verde-botella", "nombre": "Verde Botella", "hex": "#14532D", "disponible": true, "provisional": true }
+      ]
+    },
+    {
+      "id": "suplex",
+      "nombre": "Suplex",
+      "familia": "licrado",
+      "textura": "suplex",
+      "titulo": "Por confirmar",
+      "composicion": "Por confirmar",
+      "acabado": "Por confirmar",
+      "gramaje": "Por confirmar (g/m²)",
+      "descripcion": "Tejido de alta opacidad, sin transparencias y de secado rápido para leggings, tops y ropa deportiva.",
+      "foto": "",
+      "stock": "disponible",
+      "ribOpciones": [],
+      "activo": true,
+      "variantes": [
+        { "id": "gruesa", "nombre": "Textura gruesa", "descripcion": "Más cuerpo y opacidad." },
+        { "id": "delgada", "nombre": "Textura delgada", "descripcion": "Más liviana y fluida." }
+      ],
+      "tonos": [
+        { "id": "blanco-optico", "nombre": "Blanco Óptico", "hex": "#FFFFFF", "disponible": true, "provisional": true },
+        { "id": "negro-reactivo", "nombre": "Negro Reactivo", "hex": "#111827", "disponible": true, "provisional": true },
+        { "id": "azul-marino", "nombre": "Azul Marino", "hex": "#1E3A8A", "disponible": true, "provisional": true },
+        { "id": "rojo", "nombre": "Rojo", "hex": "#DC2626", "disponible": true, "provisional": true },
+        { "id": "melange", "nombre": "Melange", "hex": "#9CA3AF", "disponible": true, "provisional": true },
+        { "id": "verde-botella", "nombre": "Verde Botella", "hex": "#14532D", "disponible": true, "provisional": true }
+      ]
+    }
+  ]
+}

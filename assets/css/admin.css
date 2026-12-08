@@ -1,0 +1,285 @@
+/* ==========================================================================
+   BACEROTY · ADMIN.CSS (Panel de Administración: admin.html)
+   ÍNDICE DE SECCIONES:
+   [1] Layout y Barra Superior (Protegida)
+   [2] Botones del Panel con Micro-interacciones
+   [3] Pantalla de Inicio de Sesión (Login)
+   [4] Dashboard Cards, Formularios y Filas CRUD Modernas
+   [5] Modal con Fondo Desenfocado y Toast Flotante de Confirmación
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   [1. LAYOUT Y BARRA SUPERIOR (PROTEGIDA)]
+   -------------------------------------------------------------------------- */
+body {
+  background: var(--off-soft);
+  color: var(--primary);
+}
+
+.adm-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+.adm-bar {
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--gold);
+}
+
+.adm-bar strong { font-size: 1.05rem; letter-spacing: 0.04em; }
+.adm-bar small { opacity: 0.8; font-weight: 500; margin-left: 8px; color: var(--gold-soft); }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* --------------------------------------------------------------------------
+   [2. BOTONES DEL PANEL CON MICRO-INTERACCIONES]
+   -------------------------------------------------------------------------- */
+.btn-adm {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary);
+  padding: 9px 15px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--t-fast) var(--ease-out),
+              background-color var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out),
+              box-shadow var(--t-fast) var(--ease-out);
+}
+.btn-adm:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.btn-adm:active { transform: scale(0.98); }
+.btn-adm:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-adm--primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.btn-adm--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-adm--wa {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow-wa);
+}
+.btn-adm--wa:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-adm--danger {
+  color: var(--danger);
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+.btn-adm--danger:hover:not(:disabled) {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+}
+
+/* --------------------------------------------------------------------------
+   [3. PANTALLA DE INICIO DE SESIÓN (LOGIN)]
+   -------------------------------------------------------------------------- */
+.login-box {
+  max-width: 400px;
+  margin: 84px auto;
+  background: var(--surface);
+  padding: 32px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+.login-box h1 { font-size: 1.4rem; margin-bottom: 6px; }
+.login-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
+
+/* --------------------------------------------------------------------------
+   [4. DASHBOARD CARDS, FORMULARIOS Y FILAS CRUD MODERNAS (ESTILO 21ST.DEV)]
+   -------------------------------------------------------------------------- */
+.adm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.adm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.f-grp {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.f-grp label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.f-grp input,
+.f-grp select,
+.f-grp textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  width: 100%;
+  background: var(--surface);
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.f-grp input:focus,
+.f-grp select:focus,
+.f-grp textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 30, 54, 0.1);
+}
+
+/* Filas de telas estilo Dashboard SaaS */
+#telas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tela-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  transition: background-color var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out),
+              box-shadow var(--t-fast) var(--ease-out),
+              transform var(--t-fast) var(--ease-out);
+}
+.tela-row:hover {
+  background: var(--surface);
+  border-color: rgba(15, 30, 54, 0.25);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.tela-row strong {
+  font-size: 1rem;
+  color: var(--primary);
+}
+.tela-row > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(15, 30, 54, 0.07);
+  border: 1px solid rgba(15, 30, 54, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  color: var(--primary) !important;
+  text-transform: uppercase;
+}
+.tela-row > div:first-child > div {
+  margin-top: 6px;
+  font-size: 0.84rem !important;
+  color: var(--muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   [5. MODAL CON FONDO DESENFOCADO Y TOAST FLOTANTE DE CONFIRMACIÓN]
+   -------------------------------------------------------------------------- */
+.tone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  margin: 3px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.tone-pill:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.tone-pill i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  display: inline-block;
+}
+
+dialog.adm-modal {
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  max-width: 680px;
+  width: calc(100% - 24px);
+  padding: 28px;
+  margin: auto;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+dialog.adm-modal[open] {
+  animation: modal-pop var(--t-base) var(--ease-out);
+}
+dialog.adm-modal::backdrop {
+  background: rgba(9, 19, 36, 0.58);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Toast flotante moderno para notificaciones del gestor */
+.adm-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: var(--r-md);
+  background: rgba(15, 30, 54, 0.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  animation: toast-in var(--t-base) var(--ease-out);
+}
+.adm-toast--ok {
+  border-left: 4px solid #22C55E;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
